@@ -1,0 +1,23 @@
+stages:
+    prepare:
+        cmd: uv run python -m mlops_phase1.prepare
+        deps:
+          - src/mlops_phase1/prepare.py
+          - data/raw/housing.csv
+        params:
+          - prepare.test_size
+          - prepare.random_state
+        outs:
+          - data/processed/train.csv
+
+
+    train:
+        cmd: uv run python -m mlops_phase1.train
+        deps:
+          - src/mlops_phase1/train.py
+          - data/processed/train.csv
+        params:
+          - train.max_depth
+          - train.learning_rate
+        outs:
+          - models/model.txtS

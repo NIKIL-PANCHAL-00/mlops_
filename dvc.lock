@@ -1,0 +1,22 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run python -m mlops_phase1.prepare
+    deps:
+    - path: data/raw/housing.csv
+      hash: md5
+      md5: d1c47305887e2252bf1ccbd74ff159a6
+      size: 1423529
+    - path: src/mlops_phase1/prepare.py
+      hash: md5
+      md5: efe293ad99ec3eb211c006fe1c6116a9
+      size: 494
+    params:
+      params.yaml:
+        prepare.random_state: 42
+        prepare.test_size: 0.2
+    outs:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e2727d25f2d2ef8d2735abe99540ec51
+      size: 1444170

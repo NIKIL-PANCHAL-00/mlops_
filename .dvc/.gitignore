@@ -17,3 +17,6 @@ data/processed/*
 *.onnx
 *.h5
 mlruns/
+/config.local
+/tmp
+/cache
