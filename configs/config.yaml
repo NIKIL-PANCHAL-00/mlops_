@@ -6,4 +6,4 @@ data:
 model:
   name: "xgboost"
   max_depth: 6
-  learning_rate: 0.05  
+  learning_rate: 0.05

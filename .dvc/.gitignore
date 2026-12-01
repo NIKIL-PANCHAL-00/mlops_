@@ -1,3 +1,19 @@
-/config.local
-/tmp
-/cache
+# Enviromnet & secrets
+.venv/
+.env
+*.secret
+
+#  python cache
+
+__pycache__/
+*.py[cod]
+
+# heacy ML Artifacts and data
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+*.pkl
+*.pt
+*.onnx
+*.h5
+mlruns/
